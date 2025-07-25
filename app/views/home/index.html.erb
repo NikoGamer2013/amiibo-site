@@ -1,0 +1,41 @@
+<div class="card">
+  <h2>Welcome to Amiibo Collector!</h2>
+  <p>Explore Nintendo's Amiibo collection with detailed information about characters, game series, and collectible figures.</p>
+  
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin: 30px 0;">
+    <div style="text-align: center; padding: 20px; background: #e3f2fd; border-radius: 8px;">
+      <h3><%= @stats[:total_amiibos] %></h3>
+      <p>Total Amiibos</p>
+    </div>
+    <div style="text-align: center; padding: 20px; background: #f3e5f5; border-radius: 8px;">
+      <h3><%= @stats[:total_characters] %></h3>
+      <p>Characters</p>
+    </div>
+    <div style="text-align: center; padding: 20px; background: #e8f5e8; border-radius: 8px;">
+      <h3><%= @stats[:total_game_series] %></h3>
+      <p>Game Series</p>
+    </div>
+  </div>
+  
+  <%= form_with url: search_amiibos_path, method: :post, class: "search-form" do |f| %>
+    <%= f.text_field :query, placeholder: "Search amiibos...", required: true %>
+    <%= f.submit "Search", class: "button" %>
+  <% end %>
+</div>
+
+<% if @stats[:recent_amiibos].any? %>
+<div class="card">
+  <h3>Recently Added Amiibos</h3>
+  <div class="amiibo-grid">
+    <% @stats[:recent_amiibos].each do |amiibo| %>
+      <div class="amiibo-card">
+        <%= link_to amiibo_path(amiibo) do %>
+          <img src="<%= amiibo.image_url %>" alt="<%= amiibo.name %>" loading="lazy">
+          <h4><%= amiibo.name %></h4>
+          <p><%= amiibo.character.name %> - <%= amiibo.game_series.name %></p>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>
+<% end %>

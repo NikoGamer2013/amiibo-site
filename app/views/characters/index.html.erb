@@ -1,0 +1,14 @@
+<div class="card">
+  <h2>Characters</h2>
+  <p>Browse amiibos by character.</p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+  <% @characters.each do |character| %>
+    <div class="card">
+      <h3><%= link_to character.name, character_path(character) %></h3>
+      <p>From: <%= character.game_series.name %></p>
+      <p><strong><%= character.amiibos.count %></strong> amiibos available</p>
+    </div>
+  <% end %>
+</div>

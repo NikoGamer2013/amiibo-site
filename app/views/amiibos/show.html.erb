@@ -1,0 +1,31 @@
+<div class="card">
+  <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 30px; align-items: start;">
+    <div style="text-align: center;">
+      <img src="<%= @amiibo.image_url %>" alt="<%= @amiibo.name %>" style="width: 100%; max-width: 300px;">
+    </div>
+    
+    <div>
+      <h1><%= @amiibo.name %></h1>
+      
+      <p><strong>Character:</strong> 
+        <%= link_to @amiibo.character.name, character_path(@amiibo.character) %>
+      </p>
+      
+      <p><strong>Game Series:</strong> 
+        <%= link_to @amiibo.game_series.name, game_series_path(@amiibo.game_series) %>
+      </p>
+      
+      <p><strong>Type:</strong> <%= @amiibo.amiibo_type %></p>
+      
+      <% if @amiibo.release_date %>
+        <p><strong>Release Date:</strong> <%= @amiibo.release_date.strftime("%B %d, %Y") %></p>
+      <% end %>
+      
+      <p><strong>Head/Tail:</strong> <%= @amiibo.head %>/<%= @amiibo.tail %></p>
+    </div>
+  </div>
+  
+  <div style="margin-top: 30px; text-align: center;">
+    <%= link_to "← Back to All Amiibos", amiibos_path, class: "button" %>
+  </div>
+</div>

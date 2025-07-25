@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Amiibo Collector</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
+  
+  <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+  <%= javascript_importmap_tags %>
+  
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f5f5f5; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+    .header { background: #2c5aa0; color: white; padding: 20px 0; margin-bottom: 30px; }
+    .header h1 { margin: 0; text-align: center; }
+    .nav { text-align: center; margin: 20px 0; }
+    .nav a { margin: 0 15px; color: #2c5aa0; text-decoration: none; font-weight: bold; }
+    .nav a:hover { text-decoration: underline; }
+    .card { background: white; border-radius: 8px; padding: 20px; margin: 20px 0; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+    .amiibo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+    .amiibo-card { text-align: center; }
+    .amiibo-card img { width: 100%; max-width: 200px; height: auto; }
+    .search-form { text-align: center; margin: 20px 0; }
+    .search-form input { padding: 10px; margin: 5px; border: 1px solid #ddd; border-radius: 4px; }
+    .search-form button { padding: 10px 20px; background: #2c5aa0; color: white; border: none; border-radius: 4px; cursor: pointer; }
+  </style>
+</head>
+
+<body>
+  <div class="header">
+    <div class="container">
+      <h1>🎮 Amiibo Collector</h1>
+      <div class="nav">
+        <%= link_to "Home", root_path %>
+        <%= link_to "All Amiibos", amiibos_path %>
+        <%= link_to "Game Series", game_series_index_path %>
+        <%= link_to "Characters", characters_path %>
+      </div>
+    </div>
+  </div>
+  
+  <div class="container">
+    <%= yield %>
+  </div>
+</body>
+</html>

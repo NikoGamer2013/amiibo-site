@@ -1,0 +1,35 @@
+<div class="card">
+  <h2>All Amiibos (<%= @amiibos.count %>)</h2>
+  
+  <%= form_with url: search_amiibos_path, method: :post, class: "search-form" do |f| %>
+    <%= f.text_field :query, placeholder: "Search by name...", value: params[:search] %>
+    <%= f.select :type, options_for_select([["All Types", ""]] + @types.map {|t| [t, t]}, params[:type]) %>
+    <%= f.submit "Search" %>
+  <% end %>
+  
+  <% if params[:search].present? || params[:type].present? %>
+    <p>
+      <% if params[:search].present? %>
+        Searching for: "<%= params[:search] %>"
+      <% end %>
+      <% if params[:type].present? %>
+        Type: <%= params[:type] %>
+      <% end %>
+      <%= link_to "Clear filters", amiibos_path %>
+    </p>
+  <% end %>
+</div>
+
+<div class="amiibo-grid">
+  <% @amiibos.each do |amiibo| %>
+    <div class="card amiibo-card">
+      <%= link_to amiibo_path(amiibo) do %>
+        <img src="<%= amiibo.image_url %>" alt="<%= amiibo.name %>" loading="lazy">
+        <h4><%= amiibo.name %></h4>
+        <p><strong><%= amiibo.character.name %></strong></p>
+        <p><%= amiibo.game_series.name %></p>
+        <p><small><%= amiibo.amiibo_type %></small></p>
+      <% end %>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,17 @@
+<div class="card">
+  <h1><%= @game_series.name %></h1>
+  <p><%= @amiibos.count %> amiibos in this series</p>
+  <%= link_to "← Back to All Series", game_series_index_path %>
+</div>
+
+<div class="amiibo-grid">
+  <% @amiibos.each do |amiibo| %>
+    <div class="card amiibo-card">
+      <%= link_to amiibo_path(amiibo) do %>
+        <img src="<%= amiibo.image_url %>" alt="<%= amiibo.name %>" loading="lazy">
+        <h4><%= amiibo.name %></h4>
+        <p><%= amiibo.character.name %></p>
+      <% end %>
+    </div>
+  <% end %>
+</div>

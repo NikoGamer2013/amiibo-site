@@ -1,0 +1,13 @@
+<div class="card">
+  <h2>Game Series</h2>
+  <p>Browse amiibos by their game series.</p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+  <% @game_series.each do |series| %>
+    <div class="card">
+      <h3><%= link_to series.name, game_series_path(series) %></h3>
+      <p><strong><%= series.amiibos.count %></strong> amiibos in this series</p>
+    </div>
+  <% end %>
+</div>

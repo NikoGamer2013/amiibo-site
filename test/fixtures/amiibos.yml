@@ -1,0 +1,21 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  head: MyString
+  tail: MyString
+  name: MyString
+  character: one
+  game_series: one
+  amiibo_type: MyString
+  image_url: MyString
+  release_date: 2025-07-24
+
+two:
+  head: MyString
+  tail: MyString
+  name: MyString
+  character: two
+  game_series: two
+  amiibo_type: MyString
+  image_url: MyString
+  release_date: 2025-07-24
